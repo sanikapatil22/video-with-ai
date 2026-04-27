@@ -1,0 +1,20 @@
+🧠 Why we define the User model
+1) 📏 Enforce structure
+
+Your schema says:
+
+email → required, unique
+password → required
+
+👉 Every read/write now follows these rules. ****
+
+2) 🛠️ Get a clean API to the DB
+await User.create(...)
+await User.findOne(...)
+
+👉 No raw queries, less boilerplate, fewer mistakes.
+
+3) 🔒 Attach logic to the data
+userSchema.pre("save", ...)
+
+👉 Password hashing runs automatically on every save.
